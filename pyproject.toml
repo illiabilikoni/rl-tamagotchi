@@ -1,0 +1,52 @@
+[project]
+name = "rl-tamagotchi"
+version = "0.1.0"
+description = "Two-actor causal transformer RL care game (Independent PPO)"
+readme = "README.md"
+requires-python = ">=3.15"
+license = { file = "LICENSE" }
+dependencies = [
+    "gymnasium>=1.0,<2.0",
+    "numpy>=2.0,<3.0",
+    "pettingzoo>=1.24,<2.0",
+    "plotly>=5.24,<7.0",
+    "pydantic>=2.9,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "streamlit>=1.40,<2.0",
+    "torch>=2.5,<3.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/care_game"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.15"
+mypy_path = "src"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true

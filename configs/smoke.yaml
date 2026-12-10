@@ -1,0 +1,86 @@
+config_version: "1.0"
+experiment_name: "smoke"
+seed: 0
+
+world:
+  platform_start_distance: 3
+  initial_hunger: 0.30
+  initial_boredom: 0.30
+  initial_fullness: 0.10
+  initial_parent_energy: 1.00
+  initial_food_portions: 2
+  initial_refill_phase: 0
+  hunger_growth: 0.02
+  boredom_growth: 0.02
+  digestion: 0.03
+  play_boredom_reduction: 0.25
+  meal_hunger_reduction: 0.60
+  meal_boredom_reduction: 0.10
+  meal_fullness_increase: 0.35
+  food_capacity: 2
+  food_refill_interval: 15
+  fall_probability: 0.10
+  steadied_fall_probability: 0.005
+  injury_ticks: 5
+  fall_cry_ticks: 4
+  crying_start_threshold: 0.85
+  crying_stop_threshold: 0.65
+  crying_extra_hunger: 0.005
+  crying_extra_boredom: 0.005
+  calm_ticks: 2
+  calm_multiplier: 0.25
+  energy_recovery_on_wait: 0.05
+  calm_cost: 0.05
+  steady_cost: 0.03
+  help_down_cost: 0.08
+
+reward:
+  overfull_threshold: 0.70
+  overfull_coefficient: 5.0
+  child_fall_penalty: 1.0
+  parent_energy_coefficient: 0.10
+  shared_reward_benchmark: false
+
+observation:
+  parent_preset: "debug_full"
+
+model:
+  history_window: 32
+  d_model: 64
+  n_layers: 2
+  n_heads: 4
+  ffn_width: 256
+  dropout: 0.0
+
+training:
+  worlds: 4
+  rollout_rounds: 16
+  gamma: 0.99
+  gae_lambda: 0.95
+  learning_rate: 0.0003
+  adam_epsilon: 0.00001
+  weight_decay: 0.0
+  ppo_clip: 0.2
+  epochs: 2
+  minibatch_size: 32
+  value_loss_coefficient: 0.5
+  entropy_coefficient: 0.01
+  max_grad_norm: 0.5
+  target_kl: 0.02
+  normalize_advantages_per_actor: true
+  reward_normalization: false
+  update_mode: "simultaneous"
+  alternating_updates_per_actor: 5
+  total_rounds_budget: 256
+  external_reset_interval_rounds: null
+
+evaluation:
+  eval_every_updates: 2
+  eval_worlds: 2
+  eval_rounds: 100
+  eval_warmup_discard_rounds: 10
+
+runtime:
+  runs_dir: "runs"
+  checkpoint_every_updates: 2
+  telemetry_db_name: "telemetry.sqlite3"
